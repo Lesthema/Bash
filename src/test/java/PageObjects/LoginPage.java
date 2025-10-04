@@ -3,9 +3,11 @@ package PageObjects;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
+import java.time.Duration;
 
 public class LoginPage {
 
@@ -29,11 +31,11 @@ public class LoginPage {
 
     public LoginPage(WebDriver driver){
         this.driver = driver;
-
+        PageFactory.initElements(driver, this);
     }
 
     public LoginPage enterUsername(String username){
-        new WebDriverWait(driver,10).until(ExpectedConditions.visibilityOf(Username_xpath));
+        new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.visibilityOf(Username_xpath));
         Username_xpath.sendKeys(username);
         return this;
     }
@@ -51,7 +53,7 @@ public class LoginPage {
     }
 
     public LoginPage verifyProfile(){
-        WebElement until = new WebDriverWait(driver, 40).until(ExpectedConditions.visibilityOf
+        WebElement until = new WebDriverWait(driver, Duration.ofSeconds(40)).until(ExpectedConditions.visibilityOf
                 (LoggedinProfile_xpath));
         LoggedinProfile_xpath.click();
         return this;

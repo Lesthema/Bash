@@ -5,13 +5,14 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 
 public class ReadTestData {
 
     String homeDir = System.getProperty("user.dir");
-    String testDataDir = homeDir + "\\src\\main\\java\\TestData\\TestData.xlsx";
-    FileInputStream fis = new FileInputStream(testDataDir);
-    XSSFWorkbook workbook = new XSSFWorkbook(fis);
+    String filePath = "src/main/java/TestData/TestData.xlsx";
+    InputStream inputStream = new FileInputStream(filePath);
+    XSSFWorkbook workbook = new XSSFWorkbook(inputStream);
 
     public ReadTestData() throws IOException {
     }

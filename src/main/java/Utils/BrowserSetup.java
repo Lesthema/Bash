@@ -15,9 +15,11 @@ public class BrowserSetup {
 
         if ("chrome".equalsIgnoreCase(browserchoice)){
             ChromeOptions chromeOptions = new ChromeOptions();
-            chromeOptions.addArguments("--remote-allow-origins");
-            WebDriverManager.chromedriver().setup();
+            // chromeOptions.addArguments("--remote-allow-origins"); // Removed for compatibility
+            System.setProperty("webdriver.chrome.driver", "/Users/lesetja/Documents/chromedriver-mac-arm64/chromedriver");
             driver = new ChromeDriver(chromeOptions);
+            driver.manage().window().maximize();
+            driver.get("https://www.bash.com/");
 
         }else if ("firefox".equalsIgnoreCase(browserchoice)){
             WebDriverManager.firefoxdriver().setup();
